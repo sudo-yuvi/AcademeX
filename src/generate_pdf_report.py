@@ -66,12 +66,12 @@ class NumberedCanvas(canvas.Canvas):
             self.setFillColor(colors.HexColor("#1A365D")) # Deep Navy
             
             # Running Header
-            header_text = "L&T EduTech Project-1: Predictive Analytics for Student Performance in Exams"
+            header_text = "AcademeX: Predictive Analytics for Student Performance in Exams"
             self.drawString(54, letter[1] - 36, header_text)
             
             self.setFont("Helvetica", 8)
             self.setFillColor(colors.HexColor("#718096"))
-            self.drawRightString(letter[0] - 54, letter[1] - 36, "Academic Research Report")
+            self.drawRightString(letter[0] - 54, letter[1] - 36, "AcademeX | L&T EduTech Project-1")
             
             # Header line
             self.setStrokeColor(colors.HexColor("#CBD5E0"))
@@ -80,7 +80,7 @@ class NumberedCanvas(canvas.Canvas):
             
             # Running Footer
             self.line(54, 45, letter[0] - 54, 45)
-            footer_left = "Data Science Fundamentals & Statistical Intuition | GitHub: SINGH0883/AcademeX"
+            footer_left = "AcademeX | GitHub: https://github.com/SINGH0883/AcademeX"
             self.drawString(54, 32, footer_left)
             
             page_str = f"Page {self._pageNumber} of {page_count}"
@@ -246,14 +246,14 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     # -------------------------------------------------------------
     # Cover / Header Banner
     # -------------------------------------------------------------
-    story.append(Paragraph("PREDICTIVE ANALYTICS FOR STUDENT PERFORMANCE IN EXAMS", styles['DocTitle']))
-    story.append(Paragraph("A Statistical Machine Learning Framework with Econometric Foundations, Regularized Shrinkage & Pedagogical Risk Stratification", styles['DocSubtitle']))
+    story.append(Paragraph("ACADEMEX: PREDICTIVE ANALYTICS FOR STUDENT PERFORMANCE IN EXAMS", styles['DocTitle']))
+    story.append(Paragraph("An Econometric &amp; Machine Learning Early-Warning System with Regularized Shrinkage and Pedagogical Risk Stratification", styles['DocSubtitle']))
     
     # Metadata Info Box
     meta_html = """
-    <b>Target Organization:</b> L&T EduTech &nbsp;|&nbsp; <b>Course:</b> Data Science Fundamentals and Statistical Intuition<br/>
-    <b>Author / Student:</b> AcademeX Project Team &nbsp;|&nbsp; <b>Dataset:</b> UCI Machine Learning Repository (N=395)<br/>
-    <b>Official GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX"><u>https://github.com/SINGH0883/AcademeX</u></a> (Branch: main) &nbsp;|&nbsp; <b>Release Date:</b> November 2026
+    <b>Project Name:</b> AcademeX &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech &nbsp;|&nbsp; <b>Course:</b> Data Science Fundamentals &amp; Statistical Intuition<br/>
+    <b>Dataset:</b> UCI Machine Learning Repository (N=395) &nbsp;|&nbsp; <b>Release Date:</b> December 2026<br/>
+    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> (Branch: main)
     """
     meta_table = Table([[Paragraph(meta_html, styles['MetaBox'])]], colWidths=[doc.width])
     meta_table.setStyle(TableStyle([
@@ -550,13 +550,15 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     story.append(Paragraph(app_text, styles['Body']))
     
     # -------------------------------------------------------------
-    # Section 10: Complete Core Source Code Listings
+    # Section 10: Complete Source Code Listings (All Modules)
     # -------------------------------------------------------------
-    story.append(PageBreak())
-    story.append(Paragraph("10. APPENDIX: COMPLETE CORE SOURCE CODE LISTINGS", styles['H1']))
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("10. APPENDIX: COMPLETE ACADEMEX SOURCE CODE LISTINGS", styles['H1']))
     story.append(Paragraph(
-        "Below are the primary end-to-end production source codes powering the AcademeX analytics suite, "
-        "including data preprocessing, regularized model training, evaluation metrics, and deployment pipelines.",
+        "This appendix contains the complete, unabridged Python source code for all modules in the <b>AcademeX</b> project, "
+        "covering preprocessing, exploratory data analysis, econometric baselines, regularized modeling, evaluation, web/CLI deployment, "
+        "and PDF report generation. Full repository available at: "
+        "<a href=\"https://github.com/SINGH0883/AcademeX\" color=\"#1E56A0\"><u>https://github.com/SINGH0883/AcademeX</u></a>.",
         styles['Body']
     ))
     
@@ -564,69 +566,101 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
         'CodeStyle',
         parent=base_styles['Normal'],
         fontName='Courier',
-        fontSize=9.0,
-        leading=12.0,
+        fontSize=8.0,
+        leading=10.5,
         textColor=colors.HexColor("#1A202C")
     )
     
-    def add_code_block(title, filepath, max_lines=55):
+    listing_hdr_style = ParagraphStyle(
+        'ListingHdr',
+        parent=base_styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=10.5,
+        leading=14,
+        textColor=c_secondary,
+        spaceBefore=6,
+        spaceAfter=2
+    )
+    
+    def add_full_code_block(idx_num, title, filepath):
         if not os.path.exists(filepath):
             return
         display_path = filepath.replace('\\', '/')
-        story.append(Paragraph(f"<b>Listing {title}</b> &mdash; <code>{display_path}</code>", styles['H2']))
         with open(filepath, 'r', encoding='utf-8') as f:
-            raw_text = f.read()
+            lines = f.read().splitlines(keepends=True)
         
-        # Strip leading module docstring so actual implementation code is shown
-        lines = raw_text.splitlines(keepends=True)
-        start_idx = 0
-        if lines and (lines[0].strip().startswith('"""') or lines[0].strip().startswith('r"""')):
-            for i in range(1, len(lines)):
-                if '"""' in lines[i]:
-                    start_idx = i + 1
-                    break
-        while start_idx < len(lines) and not lines[start_idx].strip():
-            start_idx += 1
-            
-        selected_lines = lines[start_idx:start_idx + max_lines]
-        
-        # Split into chunks of 18 lines per table row so ReportLab can flow cleanly across pages
-        chunk_size = 18
-        rows = []
-        for i in range(0, len(selected_lines), chunk_size):
-            chunk = "".join(selected_lines[i:i + chunk_size]).rstrip('\n')
-            formatted_code = chunk.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('\n', '<br/>').replace(' ', '&nbsp;')
+        # Put listing header as first row of table so ReportLab splits table rows right below Section 10
+        rows = [[Paragraph(f"<b>Listing {idx_num}: {title}</b> &mdash; <code>{display_path}</code>", listing_hdr_style)]]
+        chunk_size = 10
+        for i in range(0, len(lines), chunk_size):
+            chunk = "".join(lines[i:i + chunk_size]).rstrip('\n')
+            formatted_code = (
+                chunk.replace('&', '&amp;')
+                     .replace('<', '&lt;')
+                     .replace('>', '&gt;')
+                     .replace('\n', '<br/>')
+                     .replace(' ', '&nbsp;')
+            )
             rows.append([Paragraph(formatted_code, code_style)])
         
-        if not rows:
+        if len(rows) <= 1:
             return
             
         code_tbl = Table(rows, colWidths=[doc.width])
         code_tbl.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#EDF2F7")),
+            ('BACKGROUND', (0, 1), (-1, -1), colors.HexColor("#F8FAFC")),
             ('BOX', (0, 0), (-1, -1), 1, colors.HexColor("#CBD5E0")),
-            ('TOPPADDING', (0, 0), (-1, 0), 6),
+            ('LINEBELOW', (0, 0), (-1, 0), 0.75, colors.HexColor("#CBD5E0")),
+            ('TOPPADDING', (0, 0), (-1, 0), 5),
+            ('BOTTOMPADDING', (0, 0), (-1, 0), 5),
+            ('TOPPADDING', (0, 1), (-1, 1), 6),
             ('BOTTOMPADDING', (0, -1), (-1, -1), 6),
-            ('TOPPADDING', (0, 1), (-1, -1), 0),
-            ('BOTTOMPADDING', (0, 0), (-1, -2), 0),
+            ('TOPPADDING', (0, 2), (-1, -1), 0),
+            ('BOTTOMPADDING', (0, 1), (-1, -2), 0),
             ('LEFTPADDING', (0, 0), (-1, -1), 8),
             ('RIGHTPADDING', (0, 0), (-1, -1), 8),
         ]))
         story.append(code_tbl)
-        story.append(Spacer(1, 6))
+        story.append(Spacer(1, 10))
 
-    # Add primary modules with clean 9pt Courier font
-    add_code_block("1: Data Preprocessing & Hygiene", os.path.join('src', 'preprocess.py'), max_lines=47)
-    add_code_block("2: Winning Lasso Regularization Model", os.path.join('src', 'model_lasso.py'), max_lines=47)
-    add_code_block("3: Passing Threshold & Confusion Matrix", os.path.join('src', 'classification_eval.py'), max_lines=47)
-    add_code_block("4: Production Predictor Engine", os.path.join('src', 'deployment.py'), max_lines=47)
-    add_code_block("5: Interactive Web Application Server", os.path.join('src', 'app_server.py'), max_lines=47)
-    add_code_block("6: Batch Roster Scoring Pipeline", os.path.join('src', 'batch_prediction.py'), max_lines=47)
+    # Ordered list of all source files in src/
+    ordered_modules = [
+        ("Data Preprocessing & Hygiene", "src/preprocess.py"),
+        ("EDA: Descriptive Statistics", "src/eda_descriptive_stats.py"),
+        ("EDA: Target Normality & Zero-Score Audit", "src/eda_target_normality.py"),
+        ("EDA: Correlation & Multicollinearity", "src/eda_correlations.py"),
+        ("EDA: Feature Deep Dives", "src/eda_deep_dives.py"),
+        ("EDA: Unified Visualization Script", "src/eda.py"),
+        ("Baseline: Univariate OLS Models", "src/baseline_univariate_models.py"),
+        ("Baseline: Multivariate Progression", "src/baseline_core_model.py"),
+        ("Baseline: Gauss-Markov Assumptions", "src/baseline_assumptions.py"),
+        ("Baseline: VIF Multicollinearity Audit", "src/baseline_vif_multicollinearity.py"),
+        ("Model: Full Multiple OLS (43 Features)", "src/model_full_ols.py"),
+        ("Model: Ridge Regression (L2)", "src/model_ridge.py"),
+        ("Model: Lasso Regression (L1 Winner)", "src/model_lasso.py"),
+        ("Model: Comparative Synthesis & Serialization", "src/model_comparison.py"),
+        ("Model: Unified Training Pipeline", "src/model.py"),
+        ("Evaluation: Continuous Regression Diagnostics", "src/model_diagnostics.py"),
+        ("Evaluation: Passing Threshold & Confusion Matrix", "src/classification_eval.py"),
+        ("Evaluation: Classification Metrics & ROC/AUC", "src/classification_metrics.py"),
+        ("Evaluation: Pedagogical Error Cost Analysis", "src/pedagogical_cost_analysis.py"),
+        ("Deployment: Production Predictor Engine", "src/deployment.py"),
+        ("Deployment: 5-Tier Risk Advisory Engine", "src/advisory_engine.py"),
+        ("Deployment: Interactive CLI Application", "src/cli_app.py"),
+        ("Deployment: Batch Roster Scoring Pipeline", "src/batch_prediction.py"),
+        ("Deployment: Interactive Web Server (AcademeX Portal)", "src/app_server.py"),
+        ("Reporting: Master Data Aggregator", "src/compile_report_data.py"),
+        ("Reporting: Automated PDF Report Builder", "src/generate_pdf_report.py"),
+    ]
+    
+    for idx_num, (mod_title, mod_path) in enumerate(ordered_modules, 1):
+        add_full_code_block(idx_num, mod_title, mod_path)
     
     # Sign-off box
     signoff_html = """
-    <b>Project Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Deliverable:</b> Student_Performance_Report.pdf<br/>
-    <b>Verification Stamp:</b> L&amp;T EduTech Project-1 Submission &nbsp;|&nbsp; <b>Repository Commit:</b> Academic Master Release
+    <b>Project:</b> AcademeX &nbsp;|&nbsp; <b>Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Deliverable:</b> Student_Performance_Report.pdf<br/>
+    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech Project-1
     """
     t_sign = Table([[Paragraph(signoff_html, styles['MetaBox'])]], colWidths=[doc.width])
     t_sign.setStyle(TableStyle([
