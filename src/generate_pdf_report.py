@@ -253,7 +253,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     meta_html = """
     <b>Project Name:</b> AcademeX &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech &nbsp;|&nbsp; <b>Course:</b> Data Science Fundamentals &amp; Statistical Intuition<br/>
     <b>Dataset:</b> UCI Machine Learning Repository (N=395) &nbsp;|&nbsp; <b>Release Date:</b> December 2026<br/>
-    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> (Branch: main)
+    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
     """
     meta_table = Table([[Paragraph(meta_html, styles['MetaBox'])]], colWidths=[doc.width])
     meta_table.setStyle(TableStyle([
@@ -274,11 +274,11 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
         "well in advance of terminal examinations. This project constructs an end-to-end predictive analytics architecture "
         "evaluating the <b>UCI Student Performance Dataset (Mathematics)</b> across a rigorous 7-day scientific workflow. "
         "Beginning with exploratory data analysis and closed-form Ordinary Least Squares (OLS) derivation, we rigorously "
-        "tested the Gauss-Markov assumptions, diagnosed severe multicollinearity between formative grades ($G1$ and $G2$, "
-        "VIF &asymp; 4.0), and deployed regularized regression models (Ridge $L_2$, Lasso $L_1$, and Elastic Net). "
-        "<b>Lasso Regression</b> emerged as the undisputed winner, achieving a <b>Test $R^2$ of 0.7949</b>, a "
+        "tested the Gauss-Markov assumptions, diagnosed severe multicollinearity between formative grades (<i>G1</i> and <i>G2</i>, "
+        "VIF &asymp; 4.0), and deployed regularized regression models (Ridge <i>L</i><sub>2</sub>, Lasso <i>L</i><sub>1</sub>, and Elastic Net). "
+        "<b>Lasso Regression</b> emerged as the undisputed winner, achieving a <b>Test <i>R</i><sup>2</sup> of 0.7949</b>, a "
         "<b>Test RMSE of 2.029 grade points</b>, and a <b>62.8% sparsity reduction</b> (retaining 16 active features). "
-        "Discretized at the passing threshold ($G3 \\ge 10/20$), the model attained <b>82.28% classification accuracy</b>, "
+        "Discretized at the passing threshold (<i>G3</i> &ge; 10/20), the model attained <b>82.28% classification accuracy</b>, "
         "<b>100.0% precision</b>, and <b>100.0% specificity</b> with <b>zero False Positives</b>, ensuring zero at-risk "
         "students are left unassisted. The serialized model was packaged into an interactive CLI and automated batch scoring "
         "pipeline featuring a 5-tier pedagogical risk taxonomy."
@@ -294,8 +294,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
         "Academic underperformance and dropout rates represent severe systemic challenges in secondary and higher education. "
         "Traditional institutional evaluations rely on reactive post-mortems conducted after final exam scores are finalized, "
         "leaving educators unable to mount timely interventions. The primary objective of this project is to develop an "
-        "econometrically sound machine learning system for <b>L&T EduTech</b> that accurately forecasts terminal examination "
-        "performance ($G3 \\in [0, 20]$) using formative evaluations ($G1, G2$), study habits, absenteeism, class failures, "
+        "econometrically sound machine learning system for <b>L&amp;T EduTech</b> that accurately forecasts terminal examination "
+        "performance (<i>G3</i> &isin; [0, 20]) using formative evaluations (<i>G1, G2</i>), study habits, absenteeism, class failures, "
         "and demographic indicators. The project bridges continuous statistical prediction with discrete pedagogical risk tiers, "
         "enabling personalized academic counseling."
     )
@@ -307,9 +307,9 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     story.append(Paragraph("2. DATA ACQUISITION, HYGIENE & FEATURE ENGINEERING", styles['H1']))
     sec2_text = (
         "The investigation utilizes the Portuguese secondary education Mathematics dataset from the UCI Machine Learning Repository "
-        "($N = 395$ records, 33 attributes). A systematic hygiene audit confirmed <b>0 missing values</b> across all fields. "
+        "(<i>N</i> = 395 records, 33 attributes). A systematic hygiene audit confirmed <b>0 missing values</b> across all fields. "
         "Categorical attributes were converted using binary indicators (e.g., school, sex, address, family support) and one-hot "
-        "encoding ($k-1$ dummy variables for multi-class fields such as parental occupations and school choice reasons), expanding "
+        "encoding (<i>k</i> &minus; 1 dummy variables for multi-class fields such as parental occupations and school choice reasons), expanding "
         "the feature matrix to <b>43 candidate predictors</b>. Three domain-specific features were mathematically engineered: "
         "<br/>&bull; <b>Prior Grade Average:</b> <code>prior_avg_grade = (G1 + G2) / 2.0</code> (stabilizing high-frequency grade fluctuations). "
         "<br/>&bull; <b>Support Index:</b> <code>support_index = schoolsup + famsup + paid</code> (composite institutional/familial investment). "
@@ -322,11 +322,11 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     # -------------------------------------------------------------
     story.append(Paragraph("3. EXPLORATORY DATA ANALYSIS & STATISTICAL PROFILING", styles['H1']))
     sec3_text = (
-        "Univariate analysis revealed that the target grade $G3$ spans the full interval $[0, 20]$ with a sample mean of <b>10.42 &plusmn; 4.58</b>. "
-        "Normality hypothesis testing (Shapiro-Wilk $W = 0.9287, p = 8.84 \\times 10^{-13}$) formally rejected Gaussian normality. "
+        "Univariate analysis revealed that the target grade <i>G3</i> spans the full interval [0, 20] with a sample mean of <b>10.42 &plusmn; 4.58</b>. "
+        "Normality hypothesis testing (Shapiro-Wilk <i>W</i> = 0.9287, <i>p</i> = 8.84 &times; 10<sup>&minus;13</sup>) formally rejected Gaussian normality. "
         "Crucially, deep distributional inspection revealed an acute structural anomaly: exactly <b>38 students (9.6%) scored a 0</b>. "
         "These represent non-attending examination dropouts rather than continuous test evaluations. Filtering active exam-sitters "
-        "yields a clean, quasi-normal distribution with $\\mu = 11.52, \\sigma = 3.23$."
+        "yields a clean, quasi-normal distribution with &mu; = 11.52, &sigma; = 3.23."
     )
     story.append(Paragraph(sec3_text, styles['Body']))
     
@@ -370,14 +370,14 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     story.append(Paragraph("4. ECONOMETRIC FOUNDATIONS & GAUSS-MARKOV DIAGNOSTICS", styles['H1']))
     sec4_text = (
         "We derived the Ordinary Least Squares (OLS) closed-form estimator from first principles: "
-        "$$\\hat{\\beta} = (X^T X)^{-1} X^T y$$ "
+        "<b>&beta;&#770; = (<i>X</i><sup>T</sup><i>X</i>)<sup>&minus;1</sup><i>X</i><sup>T</sup><i>y</i></b>. "
         "A 5-tier hierarchical baseline progression demonstrated that while study time alone explains only <b>1.6%</b> of grade variance, "
-        "incorporating Period-1 ($G1$) and Period-2 ($G2$) performance drives $R^2$ to <b>0.8296</b>. "
+        "incorporating Period-1 (<i>G1</i>) and Period-2 (<i>G2</i>) performance drives <i>R</i><sup>2</sup> to <b>0.8296</b>. "
         "Rigorous econometric validation of the five <b>Gauss-Markov BLUE conditions</b> confirmed: "
-        "<br/>&bull; <b>Zero Conditional Mean:</b> Residual mean $\\bar{e} = -8.98 \\times 10^{-16} \\approx 0$ (strict exogeneity). "
-        "<br/>&bull; <b>Independence:</b> Durbin-Watson statistic $d = 2.067$ (no serial autocorrelation). "
-        "<br/>&bull; <b>Homoscedasticity:</b> Breusch-Pagan test $\\text{LM} = 17.13, p < 0.05$ (mild heteroscedasticity driven by zero scores). "
-        "<br/>&bull; <b>Multicollinearity (VIF):</b> Formative grades exhibited severe collinearity ($G1: \\text{VIF}=4.00, G2: \\text{VIF}=3.97$), "
+        "<br/>&bull; <b>Zero Conditional Mean:</b> Residual mean <i>e&#772;</i> = &minus;8.98 &times; 10<sup>&minus;16</sup> &asymp; 0 (strict exogeneity). "
+        "<br/>&bull; <b>Independence:</b> Durbin-Watson statistic <i>d</i> = 2.067 (no serial autocorrelation). "
+        "<br/>&bull; <b>Homoscedasticity:</b> Breusch-Pagan test LM = 17.13, <i>p</i> &lt; 0.05 (mild heteroscedasticity driven by zero scores). "
+        "<br/>&bull; <b>Multicollinearity (VIF):</b> Formative grades exhibited severe collinearity (<i>G1</i>: VIF = 4.00, <i>G2</i>: VIF = 3.97), "
         "necessitating regularized shrinkage architectures."
     )
     story.append(Paragraph(sec4_text, styles['Body']))
@@ -387,7 +387,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     if os.path.exists(fig2_path):
         img2 = Image(fig2_path, width=6.5*inch, height=2.4*inch)
         story.append(img2)
-        story.append(Paragraph("<b>Figure 2:</b> Hierarchical baseline regression progression across 5 architectural tiers showing explained variance ($R^2$) and RMSE.", styles['FigCaption']))
+        story.append(Paragraph("<b>Figure 2:</b> Hierarchical baseline regression progression across 5 architectural tiers showing explained variance (<i>R</i><sup>2</sup>) and RMSE.", styles['FigCaption']))
         
     story.append(PageBreak()) # Clean break to Section 5
     
@@ -397,13 +397,13 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     story.append(Paragraph("5. MULTIPLE LINEAR REGRESSION & REGULARIZATION (RIDGE, LASSO, ELASTIC NET)", styles['H1']))
     sec5_text = (
         "Training an unregularized Multiple Linear Regression model on all 43 candidate predictors revealed substantial overfitting: "
-        "while training $R^2$ reached 0.8581, test $R^2$ fell to 0.7712, driving <b>Adjusted Test $R^2$ down to 0.4902</b> with an AIC of 208.46. "
-        "To mitigate variance and achieve parameter parsimony, we deployed $L_2$ shrinkage (Ridge), $L_1$ sparsity (Lasso), and hybrid Elastic Net: "
-        "<br/>&bull; <b>Ridge Regression ($L_2$):</b> $\\min_\\beta \\|y - X\\beta\\|_2^2 + \\alpha \\|\\beta\\|_2^2$. 5-fold CV tuned optimal $\\alpha^* = 15.20$. "
-        "Shrank noisy coefficients but retained all 43 regressors ($R^2_{\\text{test}} = 0.7698$). "
-        "<br/>&bull; <b>Lasso Regression ($L_1$):</b> $\\min_\\beta \\frac{1}{2n} \\|y - X\\beta\\|_2^2 + \\alpha \\|\\beta\\|_1$. 5-fold CV tuned $\\alpha^* = 0.106$. "
+        "while training <i>R</i><sup>2</sup> reached 0.8581, test <i>R</i><sup>2</sup> fell to 0.7712, driving <b>Adjusted Test <i>R</i><sup>2</sup> down to 0.4902</b> with an AIC of 208.46. "
+        "To mitigate variance and achieve parameter parsimony, we deployed <i>L</i><sub>2</sub> shrinkage (Ridge), <i>L</i><sub>1</sub> sparsity (Lasso), and hybrid Elastic Net: "
+        "<br/>&bull; <b>Ridge Regression (<i>L</i><sub>2</sub>):</b> min<sub>&beta;</sub> ||<i>y</i> &minus; <i>X</i>&beta;||<sub>2</sub><sup>2</sup> + &alpha;||&beta;||<sub>2</sub><sup>2</sup>. 5-fold CV tuned optimal &alpha;* = 15.20. "
+        "Shrank noisy coefficients but retained all 43 regressors (<i>R</i><sup>2</sup><sub>test</sub> = 0.7698). "
+        "<br/>&bull; <b>Lasso Regression (<i>L</i><sub>1</sub>):</b> min<sub>&beta;</sub> (1 / 2<i>n</i>)||<i>y</i> &minus; <i>X</i>&beta;||<sub>2</sub><sup>2</sup> + &alpha;||&beta;||<sub>1</sub>. 5-fold CV tuned &alpha;* = 0.106. "
         "Successfully pruned 27 redundant predictors (<b>62.8% sparsity</b>), retaining exactly 16 active features. "
-        "<br/>&bull; <b>Elastic Net:</b> Tuned with mixing parameter $\\rho = 0.95$ and $\\alpha = 0.102$ ($R^2_{\\text{test}} = 0.7939$, 18 features)."
+        "<br/>&bull; <b>Elastic Net:</b> Tuned with mixing parameter &rho; = 0.95 and &alpha; = 0.102 (<i>R</i><sup>2</sup><sub>test</sub> = 0.7939, 18 features)."
     )
     story.append(Paragraph(sec5_text, styles['Body']))
     
@@ -446,7 +446,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     if os.path.exists(fig3_path):
         img3 = Image(fig3_path, width=6.5*inch, height=2.3*inch)
         story.append(img3)
-        story.append(Paragraph("<b>Figure 3:</b> Comparative performance across model architectures (Test $R^2$, Adjusted $R^2$, RMSE, and Active Feature count).", styles['FigCaption']))
+        story.append(Paragraph("<b>Figure 3:</b> Comparative performance across model architectures (Test <i>R</i><sup>2</sup>, Adjusted <i>R</i><sup>2</sup>, RMSE, and Active Feature count).", styles['FigCaption']))
         
     # -------------------------------------------------------------
     # Section 6: Model Evaluation, Diagnostics & Confusion Matrix
@@ -454,8 +454,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     story.append(Paragraph("6. MODEL EVALUATION, CONTINUOUS DIAGNOSTICS & CONFUSION MATRIX", styles['H1']))
     sec6_text = (
         "Evaluation of the winning Lasso model confirmed strong generalization. Continuous parity analysis verified that predictions tightly hug the "
-        "45-degree identity line ($R^2 = 0.7949, \\text{RMSE} = 2.029, \\text{MAE} = 1.340$), with residual errors satisfying homoscedasticity. "
-        "Discretizing predictions at the official passing boundary ($G3 \\ge 10.0$) generated the formal $2 \\times 2$ Confusion Matrix ($N = 79$): "
+        "45-degree identity line (<i>R</i><sup>2</sup> = 0.7949, RMSE = 2.029, MAE = 1.340), with residual errors satisfying homoscedasticity. "
+        "Discretizing predictions at the official passing boundary (<i>G3</i> &ge; 10.0) generated the formal 2 &times; 2 Confusion Matrix (<i>N</i> = 79): "
         "<br/>&bull; <b>True Negatives (TN):</b> 26 students (32.9%) correctly identified as at-risk. "
         "<br/>&bull; <b>False Positives (FP):</b> <b>0 students (0.0%)</b> &mdash; zero failing students falsely labeled safe! "
         "<br/>&bull; <b>False Negatives (FN):</b> 14 students (17.7%) who passed but were flagged for precautionary check-ins. "
@@ -481,7 +481,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     sec7_text = (
         "The serialized Lasso model was encapsulated into the production-ready <code>StudentPerformancePredictor</code> class "
         "in <code>src/deployment.py</code>. The deployment engine integrates: "
-        "<br/>1. <b>95% Prediction Bounds:</b> Formulates interval estimates: $\\hat{y} \\pm 1.96 \\cdot \\text{RMSE}_{\\text{test}} = \\hat{y} \\pm 3.98$. "
+        "<br/>1. <b>95% Prediction Bounds:</b> Formulates interval estimates: <i>y&#770;</i> &plusmn; 1.96 &times; RMSE<sub>test</sub> = <i>y&#770;</i> &plusmn; 3.98. "
         "<br/>2. <b>5-Tier Pedagogical Risk Framework:</b> Partitions continuous forecasts into actionable tiers: "
         "Distinction (Level A, 16-20), Good Standing (Level B, 14-15.9), Satisfactory Pass (Level C, 10-13.9), "
         "Marginal Failure (Level D, 8-9.9), and Critical Failure (Level F, <8). "
@@ -530,7 +530,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     # -------------------------------------------------------------
     story.append(Paragraph("8. STRATEGIC RECOMMENDATIONS & INSTITUTIONAL ACTION PLAN FOR L&T EDUTECH", styles['H1']))
     recs = [
-        "<b>Institutionalize Early Warning Gates:</b> Deploy batch inference at the conclusion of Period 1 and Period 2. The dominant regression weight of Period 2 ($G2$) provides sufficient lead time to reverse downward trajectories before the final examination.",
+        "<b>Institutionalize Early Warning Gates:</b> Deploy batch inference at the conclusion of Period 1 and Period 2. The dominant regression weight of Period 2 (<i>G2</i>) provides sufficient lead time to reverse downward trajectories before the final examination.",
         "<b>Target the Knife-Edge Tier (Marginal Failure, 8.0 - 9.9):</b> Allocate peer tutoring and concept revision workshops specifically to students predicted between 8.0 and 9.9, where intervention yields the highest marginal pass recovery.",
         "<b>Mandatory Attendance Monitoring Contracts:</b> Chronic absenteeism (>5 absences) is a primary risk multiplier in the Lasso model. Institutional alerts should trigger automatically when a student surpasses 5 missed sessions.",
         "<b>Zero Unassisted Dropouts Mandate:</b> The model's 100% precision and zero False Positives guarantee that all students at risk of failure are flagged, satisfying the most stringent institutional retention standards."
@@ -659,8 +659,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     
     # Sign-off box
     signoff_html = """
-    <b>Project:</b> AcademeX &nbsp;|&nbsp; <b>Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Deliverable:</b> Student_Performance_Report.pdf<br/>
-    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech Project-1
+    <b>Project:</b> AcademeX &nbsp;|&nbsp; <b>Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech Project-1<br/>
+    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
     """
     t_sign = Table([[Paragraph(signoff_html, styles['MetaBox'])]], colWidths=[doc.width])
     t_sign.setStyle(TableStyle([

@@ -827,7 +827,7 @@
 
         let currentCohort = [];
         async function loadCohort() {
-            const students = SAMPLE_COHORT_DATA.map(s => ({{ ...s, ...predictStudentLocal(s) }}));
+            const students = SAMPLE_COHORT_DATA.map(s => ({ ...s, ...predictStudentLocal(s) }));
             renderCohortTable(students);
         }
 
@@ -885,11 +885,11 @@
             const lines = text.trim().split(/\r?\n/);
             if (lines.length < 2) return;
             const headers = lines[0].split(',').map(h => h.trim());
-            const students = lines.slice(1).map((line, idx) => {{
+            const students = lines.slice(1).map((line, idx) => {
                 const vals = line.split(',').map(v => v.trim());
-                const row = {{}};
+                const row = {};
                 headers.forEach((h, i) => row[h] = vals[i]);
-                const s = {{
+                const s = {
                     StudentID: row.StudentID || ('CSV-' + String(idx + 1).padStart(3, '0')),
                     Name: row.Name || row['Student Name'] || ('Student ' + (idx + 1)),
                     G1: parseFloat(row.G1 || 10),
@@ -899,9 +899,9 @@
                     failures: parseInt(row.failures || row.Failures || 0),
                     higher: parseInt(row.higher !== undefined ? row.higher : 1),
                     schoolsup: parseInt(row.schoolsup !== undefined ? row.schoolsup : 0)
-                }};
-                return {{ ...s, ...predictStudentLocal(s) }};
-            }});
+                };
+                return { ...s, ...predictStudentLocal(s) };
+            });
             renderCohortTable(students);
         }
 
