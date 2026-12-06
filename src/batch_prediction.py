@@ -1,6 +1,6 @@
 r"""
 Day 6 (Part 4 of 4): Batch Prediction Pipeline & Deployment Verification Suite
-Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission
@@ -185,7 +185,7 @@ The batch inference engine processed a sample departmental cohort roster, genera
 With the interactive CLI, advisory rule engine, risk tier taxonomy, and batch prediction pipeline fully validated:
 - **Deployment Status:** **Production-Ready** ✅
 - **All components serialized and verified.**
-- **Next Step (Day 7):** Comprehensive final report compilation and PDF generation (`Student_Performance_Report.pdf`) for L&T EduTech portal submission.
+- **Next Step (Day 7):** Comprehensive final report compilation and PDF generation (`Report.pdf`) for L&T EduTech portal submission.
 """
     summary_path = os.path.join('reports', 'day6_part4_summary.md')
     with open(summary_path, 'w', encoding='utf-8') as f:

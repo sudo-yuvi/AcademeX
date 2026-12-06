@@ -1,9 +1,9 @@
 # Day 7 (Part 1 of 4): Final Project Report Architecture & Academic Manuscript Outline
-## Project-1: Predictive Analytics for Student Performance in Exams
+## AcademeX: Predictive Analytics for Student Performance in Exams
 **Course:** Data Science Fundamentals and Statistical Intuition  
 **Target Organization:** L&T EduTech  
 **Author / Student Submission:** AcademeX Predictive Analytics Suite  
-**Target Output Artifact:** `Student_Performance_Report.pdf`
+**Target Output Artifact:** `Report.pdf`
 
 ---
 
@@ -14,7 +14,7 @@ The final formal report is architected to mirror top-tier industrial data scienc
 1. **Title & Front Matter:**
    - Formal Academic Header, Author Affiliation, Date, Version.
    - Executive Abstract (Problem, Data, Methodology, Key Metrics, Deployment).
-   - Core Project Metadata & Repository Attribution ([SINGH0883/AcademeX](https://github.com/SINGH0883/AcademeX)).
+   - Core Project Metadata & Repository Attribution ([sudo-yuvi/AcademeX](https://github.com/sudo-yuvi/AcademeX)).
 
 2. **Section 1: Problem Definition, Context & Objectives:**
    - Institutional context of student retention and early academic intervention.

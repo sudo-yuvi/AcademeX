@@ -1,6 +1,6 @@
 r"""
 Day 7 (Part 2 of 4): Table & Metric Compilation for Academic Document
-Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission

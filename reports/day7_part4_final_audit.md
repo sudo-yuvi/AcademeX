@@ -1,9 +1,9 @@
 # Day 7 (Part 4 of 4): Final Quality Audit & Portal Deliverable Verification
-## Project-1: Predictive Analytics for Student Performance in Exams
+## AcademeX: Predictive Analytics for Student Performance in Exams
 **Course:** Data Science Fundamentals and Statistical Intuition  
 **Target Organization:** L&T EduTech  
-**Student Portal Deliverable:** `Student_Performance_Report.pdf` (1.90 MB, 6 Pages)  
-**Tracking Repository:** [https://github.com/SINGH0883/AcademeX](https://github.com/SINGH0883/AcademeX)
+**Student Portal Deliverable:** `Report.pdf` (1.90 MB, 6 Pages)  
+**Tracking Repository:** [https://github.com/sudo-yuvi/AcademeX](https://github.com/sudo-yuvi/AcademeX)
 
 ---
 
@@ -17,7 +17,7 @@
 | **4. Model Building** | Derived Ordinary Least Squares (OLS) closed-form matrix solution $\hat{\beta} = (X^T X)^{-1} X^T y$, tested Gauss-Markov assumptions, diagnosed VIF multicollinearity ($G1, G2$), and trained Ridge ($L_2$), Lasso ($L_1$), and Elastic Net. Winning architecture: **Lasso** ($R^2 = 0.7949, \text{RMSE} = 2.029, 62.8\%$ sparsity). | **COMPLIANT** ✅ |
 | **5. Model Evaluation** | Computed continuous metrics ($R^2 = 0.7949, \text{Adj } R^2 = 0.7420, \text{RMSE} = 2.029, \text{MAE} = 1.340$), discretized at $G3 \ge 10.0$ to construct the $2 \times 2$ **Confusion Matrix** ($\text{TN}=26, \text{FP}=0, \text{FN}=14, \text{TP}=39$). Classification metrics: **Accuracy $82.28\%$**, **Precision $100.0\%$**, **Specificity $100.0\%$**, **Recall $73.58\%$**, **F1 $0.8478$**, **ROC AUC $0.9565$**. Conducted asymmetric pedagogical cost analysis. | **COMPLIANT** ✅ |
 | **6. Interactive Deployment System** | Built modular `StudentPerformancePredictor` in `src/deployment.py`, 5-tier pedagogical risk stratification, interactive command-line interface `src/cli_app.py`, and automated batch scoring pipeline `src/batch_prediction.py`. Passed all edge test cases. | **COMPLIANT** ✅ |
-| **7. Final PDF Deliverable** | Compiled publication-quality 6-page PDF report `Student_Performance_Report.pdf` via Python ReportLab engine with running headers, "Page X of Y" dynamic footers, academic navy color palette, high-resolution embedded figures, and master benchmark tables. | **COMPLIANT** ✅ |
+| **7. Final PDF Deliverable** | Compiled publication-quality 6-page PDF report `Report.pdf` via Python ReportLab engine with running headers, "Page X of Y" dynamic footers, academic navy color palette, high-resolution embedded figures, and master benchmark tables. | **COMPLIANT** ✅ |
 
 ---
 
@@ -26,7 +26,7 @@
 ```text
 d:\My Pro\L&T Pro\
 │
-├── Student_Performance_Report.pdf   # Formal publication-quality submission deliverable (1.90 MB, 6 Pages)
+├── Report.pdf   # Formal publication-quality submission deliverable (1.90 MB, 6 Pages)
 ├── plan.md                          # Master 7-day structured plan (All 28 sub-parts COMPLETED)
 ├── README.md                        # Master repository documentation
 ├── data/
@@ -69,4 +69,4 @@ d:\My Pro\L&T Pro\
 
 - **All 7 Days (28 Sub-parts) executed with zero pending items.**
 - **All code and deliverables tracked and synchronized on GitHub (`main`).**
-- **The PDF report `Student_Performance_Report.pdf` is fully prepared and ready for submission to the L&T EduTech student web portal.**
+- **The PDF report `Report.pdf` is fully prepared and ready for submission to the L&T EduTech student web portal.**

@@ -1,5 +1,5 @@
 # 7-Day Working Plan & Project Roadmap
-## Project-1: Predictive Analytics for Student Performance in Exams
+## AcademeX: Predictive Analytics for Student Performance in Exams
 **Course:** Data Science Fundamentals and Statistical Intuition  
 **Target Organization:** L&T EduTech  
 **Author / Student:** Student Submission  
@@ -41,10 +41,10 @@ The final project will be delivered as a comprehensive, publication-quality **PD
 | **Day 6 (4/4)** | **Batch Prediction Pipeline & Deployment Quality Verification** | • Batch scoring engine processing roster CSV files with multi-student evaluation.<br>• Input validation suite, edge case tests (boundary scores 0 and 20).<br>• Output batch risk summary with department-level intervention reports. | **COMPLETED** ✅ | • `src/batch_prediction.py`<br>• `reports/day6_part4_batch_predictions.csv`<br>• `reports/day6_part4_summary.md` |
 | **Day 7 (1/4)** | **Report Architecture & Synthesis of Methodologies** | • Synthesize problem statement, theoretical derivations, data hygiene & EDA findings.<br>• Structure formal academic manuscript sections for L&T EduTech portal.<br>• Prepare tabular digests and mathematical proofs. | **COMPLETED** ✅ | • `reports/day7_part1_report_structure.md` |
 | **Day 7 (2/4)** | **Table & Metric Compilation for Academic Document** | • Extract, format, and assemble master summary tables across all 6 days.<br>• Curate high-resolution chart assets and captions for PDF embedding.<br>• Build automated data aggregation helper script. | **COMPLETED** ✅ | • `src/compile_report_data.py`<br>• `reports/day7_part2_master_tables.json`<br>• `reports/day7_part2_summary.md` |
-| **Day 7 (3/4)** | **Automated PDF Generation via ReportLab Engine** | • Implement publication-grade ReportLab document builder (`src/generate_pdf_report.py`).<br>• Custom header/footer numbering canvas ("Page X of Y"), academic navy styling palette.<br>• Embed 14 high-resolution figures, tabular benchmarks, OLS proofs, advisory cards, and Section 10 full Source Code Appendix. | **COMPLETED** ✅ | • `src/generate_pdf_report.py`<br>• `Student_Performance_Report.pdf` (12 Pages) |
-| **Day 7 (4/4)** | **Final Document Quality Audit & Portal Deliverable Verification** | • Multi-page aesthetic inspection, margin verification, font hierarchy check.<br>• Confirm compliance with L&T EduTech portal submission criteria.<br>• Final GitHub master commit and push. | **COMPLETED** ✅ | • `Student_Performance_Report.pdf`<br>• `reports/day7_part4_final_audit.md` |
+| **Day 7 (3/4)** | **Automated PDF Generation via ReportLab Engine** | • Implement publication-grade ReportLab document builder (`src/generate_pdf_report.py`).<br>• Custom header/footer numbering canvas ("Page X of Y"), academic navy styling palette.<br>• Embed 14 high-resolution figures, tabular benchmarks, OLS proofs, advisory cards, and Section 10 full Source Code Appendix. | **COMPLETED** ✅ | • `src/generate_pdf_report.py`<br>• `Report.pdf` (12 Pages) |
+| **Day 7 (4/4)** | **Final Document Quality Audit & Portal Deliverable Verification** | • Multi-page aesthetic inspection, margin verification, font hierarchy check.<br>• Confirm compliance with L&T EduTech portal submission criteria.<br>• Final GitHub master commit and push. | **COMPLETED** ✅ | • `Report.pdf`<br>• `reports/day7_part4_final_audit.md` |
 | **Day 6** | **Interactive Deployment System** | • Build modular prediction system (`StudentPerformancePredictor`).<br>• Implement risk classification tiers (Distinction, Pass, At-Risk).<br>• Implement automated educational recommendations engine.<br>• Provide interactive Command-Line Interface (CLI) and batch inference. | **PENDING** ⏳ | • `src/deployment.py`<br>• CLI prediction interface<br>• Deployment validation suite |
-| **Day 7** | **Final Project Report & PDF Generation** | • Synthesize all methodologies, mathematics, code, and insights.<br>• Generate high-resolution figures and data tables.<br>• Compile into formal PDF document via ReportLab.<br>• Quality audit and final submission package for L&T EduTech portal. | **PENDING** ⏳ | • `Student_Performance_Report.pdf`<br>• Final project repository archive |
+| **Day 7** | **Final Project Report & PDF Generation** | • Synthesize all methodologies, mathematics, code, and insights.<br>• Generate high-resolution figures and data tables.<br>• Compile into formal PDF document via ReportLab.<br>• Quality audit and final submission package for L&T EduTech portal. | **PENDING** ⏳ | • `Report.pdf`<br>• Final project repository archive |
 
 ---
 
@@ -79,7 +79,7 @@ d:\My Pro\L&T Pro\
 ├── models/
 │   └── linear_regression_model.joblib # Serialized model and metadata
 │
-└── Student_Performance_Report.pdf   # Final submission PDF for L&T EduTech Portal
+└── Report.pdf   # Final submission PDF for L&T EduTech Portal
 ```
 
 ---

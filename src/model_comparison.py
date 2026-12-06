@@ -1,6 +1,6 @@
 """
 Data Science Fundamentals and Statistical Intuition
-Project-1: Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Day 4 (Part 4 of 4): Tri-Model Comparative Synthesis, Elastic Net & Model Serialization
 """
 

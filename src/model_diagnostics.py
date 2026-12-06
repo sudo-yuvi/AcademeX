@@ -1,6 +1,6 @@
 r"""
 Day 5 (Part 1 of 4): Continuous Regression Diagnostics & Error Analysis
-Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission

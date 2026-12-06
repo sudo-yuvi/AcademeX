@@ -1,6 +1,6 @@
 r"""
 Day 6 (Part 1 of 4): Prediction Engine Architecture & Pipeline Packaging
-Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission

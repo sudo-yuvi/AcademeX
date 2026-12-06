@@ -1,6 +1,6 @@
 """
 Data Science Fundamentals and Statistical Intuition
-Project-1: Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Day 3 (Part 1 of 4): OLS Mathematical Formulation & Univariate Baseline Models
 """
 

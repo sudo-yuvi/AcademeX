@@ -340,8 +340,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <p>Built for <b>Educators, Advisors &amp; Institutions</b> to forecast a student's Final Exam Score (G3) before finals, catch at-risk students early (zero false passes), and prescribe targeted study interventions.</p>
             </div>
             <div class="hero-actions">
-                <a href="https://github.com/SINGH0883/AcademeX" target="_blank" class="btn-outline">🔗 GitHub Repo</a>
-                <a href="Student_Performance_Report.pdf" target="_blank" class="btn-outline">📄 Download PDF Report</a>
+                <a href="https://github.com/sudo-yuvi/AcademeX" target="_blank" class="btn-outline">🔗 GitHub Repo</a>
+                <a href="Report.pdf" target="_blank" class="btn-outline">📄 Download PDF Report</a>
                 <button onclick="window.print()" class="btn-outline">🖨️ Print Advisory Card</button>
             </div>
         </div>
@@ -645,7 +645,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
 
         <footer>
-            <b>AcademeX</b> &bull; Predictive Analytics Suite &bull; <a href="https://github.com/SINGH0883/AcademeX" target="_blank" style="color: var(--primary-light); text-decoration: underline;">GitHub: SINGH0883/AcademeX</a> &bull; L&amp;T EduTech Project-1
+            <b>AcademeX</b> &bull; Predictive Analytics Suite &bull; <a href="https://github.com/sudo-yuvi/AcademeX" target="_blank" style="color: var(--primary-light); text-decoration: underline;">GitHub: sudo-yuvi/AcademeX</a> &bull; L&amp;T EduTech Project-1
         </footer>
     </div>
 
@@ -899,8 +899,8 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
             self.wfile.write(json.dumps({'students': scored}).encode('utf-8'))
-        elif parsed.path == '/Student_Performance_Report.pdf':
-            pdf_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Student_Performance_Report.pdf'))
+        elif parsed.path == '/Report.pdf':
+            pdf_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Report.pdf'))
             if os.path.exists(pdf_path):
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/pdf')

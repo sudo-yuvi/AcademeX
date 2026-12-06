@@ -1,10 +1,10 @@
 """
 Day 7 (Part 3 of 4): Automated PDF Report Generation via ReportLab
-Project-1: Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission
-Output Deliverable: Student_Performance_Report.pdf
+Output Deliverable: Report.pdf
 
 Architecture & Features:
 1. Custom NumberedCanvas for dynamic running headers and 'Page X of Y' footers.
@@ -80,7 +80,7 @@ class NumberedCanvas(canvas.Canvas):
             
             # Running Footer
             self.line(54, 45, letter[0] - 54, 45)
-            footer_left = "AcademeX | GitHub: https://github.com/SINGH0883/AcademeX"
+            footer_left = "AcademeX | GitHub: https://github.com/sudo-yuvi/AcademeX"
             self.drawString(54, 32, footer_left)
             
             page_str = f"Page {self._pageNumber} of {page_count}"
@@ -97,7 +97,7 @@ class NumberedCanvas(canvas.Canvas):
 # ----------------------------------------------------------------------
 # 2. Main PDF Generation Engine
 # ----------------------------------------------------------------------
-def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
+def generate_pdf_report(output_filename="Report.pdf"):
     print("=" * 70)
     print("DAY 7 (PART 3 OF 4): GENERATING FORMAL PDF REPORT VIA REPORTLAB")
     print("=" * 70)
@@ -253,7 +253,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     meta_html = """
     <b>Project Name:</b> AcademeX &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech &nbsp;|&nbsp; <b>Course:</b> Data Science Fundamentals &amp; Statistical Intuition<br/>
     <b>Dataset:</b> UCI Machine Learning Repository (N=395) &nbsp;|&nbsp; <b>Release Date:</b> December 2026<br/>
-    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
+    <b>GitHub Repository:</b> <a href="https://github.com/sudo-yuvi/AcademeX" color="#1E56A0"><u>https://github.com/sudo-yuvi/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
     """
     meta_table = Table([[Paragraph(meta_html, styles['MetaBox'])]], colWidths=[doc.width])
     meta_table.setStyle(TableStyle([
@@ -558,7 +558,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
         "This appendix contains the complete, unabridged Python source code for all modules in the <b>AcademeX</b> project, "
         "covering preprocessing, exploratory data analysis, econometric baselines, regularized modeling, evaluation, web/CLI deployment, "
         "and PDF report generation. Full repository available at: "
-        "<a href=\"https://github.com/SINGH0883/AcademeX\" color=\"#1E56A0\"><u>https://github.com/SINGH0883/AcademeX</u></a>.",
+        "<a href=\"https://github.com/sudo-yuvi/AcademeX\" color=\"#1E56A0\"><u>https://github.com/sudo-yuvi/AcademeX</u></a>.",
         styles['Body']
     ))
     
@@ -660,7 +660,7 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     # Sign-off box
     signoff_html = """
     <b>Project:</b> AcademeX &nbsp;|&nbsp; <b>Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Organization:</b> L&amp;T EduTech Project-1<br/>
-    <b>GitHub Repository:</b> <a href="https://github.com/SINGH0883/AcademeX" color="#1E56A0"><u>https://github.com/SINGH0883/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
+    <b>GitHub Repository:</b> <a href="https://github.com/sudo-yuvi/AcademeX" color="#1E56A0"><u>https://github.com/sudo-yuvi/AcademeX</u></a> &nbsp;|&nbsp; <b>Live Web Portal:</b> <a href="https://academex-bice.vercel.app/" color="#1E56A0"><u>https://academex-bice.vercel.app/</u></a>
     """
     t_sign = Table([[Paragraph(signoff_html, styles['MetaBox'])]], colWidths=[doc.width])
     t_sign.setStyle(TableStyle([

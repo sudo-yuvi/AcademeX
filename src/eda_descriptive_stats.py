@@ -1,6 +1,6 @@
 """
 Data Science Fundamentals and Statistical Intuition
-Project-1: Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Day 2 (Part 1 of 4): Univariate Descriptive Statistics & Academic Feature Profiling
 """
 

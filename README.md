@@ -1,7 +1,7 @@
 # AcademeX: Predictive Analytics for Student Performance in Exams
 **Course:** Data Science Fundamentals and Statistical Intuition  
 **Target:** L&T EduTech Project-1 Submission  
-**Repository:** [https://github.com/SINGH0883/AcademeX](https://github.com/SINGH0883/AcademeX)  
+**Repository:** [https://github.com/sudo-yuvi/AcademeX](https://github.com/sudo-yuvi/AcademeX)  
 
 ---
 
@@ -43,7 +43,7 @@ For full details, see [`plan.md`](plan.md).
 - **Day 7 (Completed ✅):** Final Project Report & Submission-ready PDF Generation.
   - **Part 1/4 (Completed ✅):** Report Architecture & Synthesis of Methodologies (`reports/day7_part1_report_structure.md`).
   - **Part 2/4 (Completed ✅):** Master Table & Metric Compilation (`src/compile_report_data.py`, `reports/day7_part2_master_tables.json`, `reports/day7_part2_summary.md`).
-  - **Part 3/4 (Completed ✅):** Automated PDF Generation via ReportLab (`src/generate_pdf_report.py`, `Student_Performance_Report.pdf` - 1.91 MB, 12 Pages with embedded figures and Source Code Appendix).
+  - **Part 3/4 (Completed ✅):** Automated PDF Generation via ReportLab (`src/generate_pdf_report.py`, `Report.pdf` - 1.91 MB, 12 Pages with embedded figures and Source Code Appendix).
   - **Part 4/4 (Completed ✅):** Quality Audit & Final Portal Deliverable Verification (`reports/day7_part4_final_audit.md`).
 
 ---

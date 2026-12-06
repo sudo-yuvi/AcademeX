@@ -1,6 +1,6 @@
 r"""
 Day 6 (Part 2 of 4): Advisory Engine & Academic Risk Tier Stratification
-Predictive Analytics for Student Performance in Exams
+AcademeX: Predictive Analytics for Student Performance in Exams
 Course: Data Science Fundamentals and Statistical Intuition
 Target Organization: L&T EduTech
 Author: Student Submission

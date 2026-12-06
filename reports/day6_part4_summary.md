@@ -39,4 +39,4 @@ The batch inference engine processed a sample departmental cohort roster, genera
 With the interactive CLI, advisory rule engine, risk tier taxonomy, and batch prediction pipeline fully validated:
 - **Deployment Status:** **Production-Ready** ✅
 - **All components serialized and verified.**
-- **Next Step (Day 7):** Comprehensive final report compilation and PDF generation (`Student_Performance_Report.pdf`) for L&T EduTech portal submission.
+- **Next Step (Day 7):** Comprehensive final report compilation and PDF generation (`Report.pdf`) for L&T EduTech portal submission.
