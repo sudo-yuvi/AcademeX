@@ -100,8 +100,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             text-decoration: none;
             cursor: pointer;
             transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .btn-outline:hover { background: rgba(255,255,255,0.24); }
+        .icon { width: 15px; height: 15px; flex-shrink: 0; }
 
         /* Purpose / Workflow Strip */
         .workflow-strip {
@@ -153,6 +157,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             color: var(--text-muted);
             cursor: pointer;
             transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
         }
         .tab-btn:hover { background: #E2E8F0; color: var(--primary); }
         .tab-btn.active { background: var(--primary); color: white; }
@@ -186,13 +193,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         .persona-btn {
             background: #F8FAFC;
             border: 1px solid var(--border);
-            padding: 6px 10px;
+            padding: 6px 11px;
             border-radius: 6px;
             font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
             color: var(--text);
             transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .persona-btn:hover { background: var(--info-bg); border-color: var(--primary-light); color: var(--primary); }
 
@@ -340,9 +350,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <p>Built for <b>Educators, Advisors &amp; Institutions</b> to forecast a student's Final Exam Score (G3) before finals, catch at-risk students early (zero false passes), and prescribe targeted study interventions.</p>
             </div>
             <div class="hero-actions">
-                <a href="https://github.com/sudo-yuvi/AcademeX" target="_blank" class="btn-outline">🔗 GitHub Repo</a>
-                <a href="Report.pdf" target="_blank" class="btn-outline">📄 Download PDF Report</a>
-                <button onclick="window.print()" class="btn-outline">🖨️ Print Advisory Card</button>
+                <a href="https://github.com/sudo-yuvi/AcademeX" target="_blank" class="btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub Repo
+                </a>
+                <a href="Report.pdf" target="_blank" class="btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Download PDF Report
+                </a>
+                <button onclick="window.print()" class="btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print Advisory Card
+                </button>
             </div>
         </div>
 
@@ -373,9 +392,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <!-- Tabs -->
         <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('tab-single', this)">🎯 Single Student Simulator</button>
-            <button class="tab-btn" onclick="switchTab('tab-cohort', this)">📋 Class / Batch Risk Scanner (10 Students)</button>
-            <button class="tab-btn" onclick="switchTab('tab-about', this)">📘 How It Works &amp; Model Accuracy</button>
+            <button class="tab-btn active" onclick="switchTab('tab-single', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Single Student Simulator
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-cohort', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Class / Batch Risk Scanner (10 Students)
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-about', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                How It Works &amp; Model Accuracy
+            </button>
         </div>
 
         <!-- TAB 1: Single Student Predictor -->
@@ -392,10 +420,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                     <div class="persona-bar">
                         <div class="persona-label">Quick-Load Demo Student Profiles:</div>
                         <div class="persona-btns">
-                            <button class="persona-btn" onclick="loadPreset('honors')">🏆 Honors Student</button>
-                            <button class="persona-btn" onclick="loadPreset('average')">📘 Steady Average</button>
-                            <button class="persona-btn" onclick="loadPreset('borderline')">⚠️ Borderline At-Risk</button>
-                            <button class="persona-btn" onclick="loadPreset('critical')">🚨 Critical Dropout Risk</button>
+                            <button class="persona-btn" onclick="loadPreset('honors')">
+                                <svg class="icon" style="color:#059669;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                                Honors Student
+                            </button>
+                            <button class="persona-btn" onclick="loadPreset('average')">
+                                <svg class="icon" style="color:#2563EB;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                Steady Average
+                            </button>
+                            <button class="persona-btn" onclick="loadPreset('borderline')">
+                                <svg class="icon" style="color:#D97706;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                Borderline At-Risk
+                            </button>
+                            <button class="persona-btn" onclick="loadPreset('critical')">
+                                <svg class="icon" style="color:#DC2626;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                Critical Dropout Risk
+                            </button>
                         </div>
                     </div>
 
@@ -578,8 +618,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <div class="card-title">
                     <span>Departmental Cohort Risk Screening Roster</span>
                     <div style="display: flex; gap: 8px; align-items: center;">
-                        <label style="margin:0; font-size: 11.5px; background: var(--info-bg); color: var(--primary-light); padding: 5px 10px; border-radius: 6px; cursor: pointer;">
-                            📁 Upload Custom CSV
+                        <label style="margin:0; font-size: 11.5px; background: var(--info-bg); color: var(--primary-light); padding: 5px 10px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Upload Custom CSV
                             <input type="file" id="csv_upload" accept=".csv" style="display:none;" onchange="handleCSVUpload(event)">
                         </label>
                         <button class="btn-inspect" onclick="loadCohort()">Reset Sample Cohort</button>

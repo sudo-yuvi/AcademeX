@@ -295,7 +295,7 @@ def generate_pdf_report(output_filename="Report.pdf"):
         "Traditional institutional evaluations rely on reactive post-mortems conducted after final exam scores are finalized, "
         "leaving educators unable to mount timely interventions. The primary objective of this project is to develop an "
         "econometrically sound machine learning system for <b>L&amp;T EduTech</b> that accurately forecasts terminal examination "
-        "performance (<i>G3</i> &isin; [0, 20]) using formative evaluations (<i>G1, G2</i>), study habits, absenteeism, class failures, "
+        "performance (<i>G3</i> in [0, 20]) using formative evaluations (<i>G1, G2</i>), study habits, absenteeism, class failures, "
         "and demographic indicators. The project bridges continuous statistical prediction with discrete pedagogical risk tiers, "
         "enabling personalized academic counseling."
     )
@@ -340,19 +340,19 @@ def generate_pdf_report(output_filename="Report.pdf"):
     # Study time table
     story.append(Paragraph("<b>Table 1:</b> Final Exam Performance Stratified by Weekly Study Commitment (N=395)", styles['H2']))
     table_data = [
-        [Paragraph(h, styles['TableHead']) for h in ["Study Time Interval", "Weekly Hours", "Count", "Mean G3", "Median G3", "Pass Rate (%)", "Std Dev"]]
+        [Paragraph(h, styles['TableHead']) for h in ["Study Level", "Weekly Hours", "Count", "Mean G3", "Median G3", "Pass Rate (%)", "Std Dev"]]
     ]
-    for r in master_data.get('studytime_breakdown', []):
+    for idx, r in enumerate(master_data.get('studytime_breakdown', []), 1):
         table_data.append([
-            Paragraph(str(r.get('Study Time Interval', '')), styles['TableCell']),
-            Paragraph(str(r.get('Weekly Hours', '')), styles['TableCell']),
-            Paragraph(str(r.get('Student Count', '')), styles['TableCellNum']),
-            Paragraph(f"{float(r.get('Mean Final Grade (G3)', 0)):.2f}", styles['TableCellNum']),
-            Paragraph(f"{float(r.get('Median Final Grade (G3)', 0)):.1f}", styles['TableCellNum']),
-            Paragraph(str(r.get('Pass Rate (%)', '')), styles['TableCellNum']),
-            Paragraph(f"{float(r.get('Std Dev', 0)):.2f}", styles['TableCellNum'])
+            Paragraph(f"Level {idx}", styles['TableCell']),
+            Paragraph(str(r.get('studytime_label', '')), styles['TableCell']),
+            Paragraph(str(r.get('Student_Count', '')), styles['TableCellNum']),
+            Paragraph(f"{float(r.get('Mean_G3', 0)):.2f}", styles['TableCellNum']),
+            Paragraph(f"{float(r.get('Median_G3', 0)):.1f}", styles['TableCellNum']),
+            Paragraph(f"{float(r.get('Pass_Rate', 0)):.2f}%", styles['TableCellNum']),
+            Paragraph(f"{float(r.get('Std_G3', 0)):.2f}", styles['TableCellNum'])
         ])
-    t_study = Table(table_data, colWidths=[1.3*inch, 0.9*inch, 0.6*inch, 0.8*inch, 0.8*inch, 0.9*inch, 0.7*inch])
+    t_study = Table(table_data, colWidths=[1.0*inch, 1.2*inch, 0.7*inch, 0.8*inch, 0.8*inch, 1.0*inch, 0.8*inch])
     t_study.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), c_primary),
         ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
@@ -370,11 +370,11 @@ def generate_pdf_report(output_filename="Report.pdf"):
     story.append(Paragraph("4. ECONOMETRIC FOUNDATIONS & GAUSS-MARKOV DIAGNOSTICS", styles['H1']))
     sec4_text = (
         "We derived the Ordinary Least Squares (OLS) closed-form estimator from first principles: "
-        "<b>&beta;&#770; = (<i>X</i><sup>T</sup><i>X</i>)<sup>&minus;1</sup><i>X</i><sup>T</sup><i>y</i></b>. "
+        "<b>&beta;<sub>OLS</sub> = (<i>X</i><sup>T</sup><i>X</i>)<sup>&minus;1</sup><i>X</i><sup>T</sup><i>y</i></b>. "
         "A 5-tier hierarchical baseline progression demonstrated that while study time alone explains only <b>1.6%</b> of grade variance, "
         "incorporating Period-1 (<i>G1</i>) and Period-2 (<i>G2</i>) performance drives <i>R</i><sup>2</sup> to <b>0.8296</b>. "
         "Rigorous econometric validation of the five <b>Gauss-Markov BLUE conditions</b> confirmed: "
-        "<br/>&bull; <b>Zero Conditional Mean:</b> Residual mean <i>e&#772;</i> = &minus;8.98 &times; 10<sup>&minus;16</sup> &asymp; 0 (strict exogeneity). "
+        "<br/>&bull; <b>Zero Conditional Mean:</b> Residual mean <i>e</i><sub>mean</sub> = &minus;8.98 &times; 10<sup>&minus;16</sup> &asymp; 0 (strict exogeneity). "
         "<br/>&bull; <b>Independence:</b> Durbin-Watson statistic <i>d</i> = 2.067 (no serial autocorrelation). "
         "<br/>&bull; <b>Homoscedasticity:</b> Breusch-Pagan test LM = 17.13, <i>p</i> &lt; 0.05 (mild heteroscedasticity driven by zero scores). "
         "<br/>&bull; <b>Multicollinearity (VIF):</b> Formative grades exhibited severe collinearity (<i>G1</i>: VIF = 4.00, <i>G2</i>: VIF = 3.97), "
@@ -481,7 +481,7 @@ def generate_pdf_report(output_filename="Report.pdf"):
     sec7_text = (
         "The serialized Lasso model was encapsulated into the production-ready <code>StudentPerformancePredictor</code> class "
         "in <code>src/deployment.py</code>. The deployment engine integrates: "
-        "<br/>1. <b>95% Prediction Bounds:</b> Formulates interval estimates: <i>y&#770;</i> &plusmn; 1.96 &times; RMSE<sub>test</sub> = <i>y&#770;</i> &plusmn; 3.98. "
+        "<br/>1. <b>95% Prediction Bounds:</b> Formulates interval estimates: <i>y</i><sub>pred</sub> &plusmn; 1.96 &times; RMSE<sub>test</sub> = <i>y</i><sub>pred</sub> &plusmn; 3.98. "
         "<br/>2. <b>5-Tier Pedagogical Risk Framework:</b> Partitions continuous forecasts into actionable tiers: "
         "Distinction (Level A, 16-20), Good Standing (Level B, 14-15.9), Satisfactory Pass (Level C, 10-13.9), "
         "Marginal Failure (Level D, 8-9.9), and Critical Failure (Level F, <8). "
